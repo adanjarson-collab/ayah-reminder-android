@@ -1,3 +1,4 @@
+
 package dev.adanjarson.ayahreminder
 
 import android.Manifest
@@ -35,30 +36,31 @@ class MainActivity : Activity() {
             setTextColor(0xFFFFFFFF.toInt())
         }
 
-       val button = Button(this).apply {
-    text = "Send Test Notification"
-    setOnClickListener {
-        if (Build.VERSION.SDK_INT >= 33 &&
-            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
-            != PackageManager.PERMISSION_GRANTED
-        ) {
-            requestPermissions(
-                arrayOf(Manifest.permission.POST_NOTIFICATIONS),
-                100
-            )
+        val button = Button(this).apply {
+            text = "Send Test Notification"
+            setOnClickListener {
+                if (Build.VERSION.SDK_INT >= 33 &&
+                    checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED
+                ) {
+                    requestPermissions(
+                        arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                        100
+                    )
                 } else {
-            showTestNotification()
+                    showTestNotification()
+                }
+            }
         }
-    }
-        
 
         layout.addView(title)
         layout.addView(description)
         layout.addView(button)
 
         setContentView(layout)
-    }   
-     private fun showTestNotification() {
+    }
+
+    private fun showTestNotification() {
         val channelId = "ayah_reminders"
         val manager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
 
@@ -83,5 +85,6 @@ class MainActivity : Activity() {
             .build()
 
         manager.notify(1002, notification)
-               }
     }
+}
+

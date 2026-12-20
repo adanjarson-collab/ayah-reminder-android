@@ -1,4 +1,4 @@
-name: Build Ayah Reminder APK
+name: Build Ayah Reminder APK - Diagnostic
 
 on:
   workflow_dispatch:

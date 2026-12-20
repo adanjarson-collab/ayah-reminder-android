@@ -28,6 +28,8 @@ class UnlockReceiver : BroadcastReceiver() {
         // Wait 30 minutes between reminders.
         if (now - lastShown < 30 * 60 * 1000L) return
 
+        val ayah = AyahData.ayahs.random()
+
         val manager = context.getSystemService(
             Context.NOTIFICATION_SERVICE
         ) as NotificationManager
@@ -51,12 +53,12 @@ class UnlockReceiver : BroadcastReceiver() {
         }
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentTitle("Ayah Reminder")
-            .setContentText("Indeed, with hardship comes ease.")
+            .setContentText(ayah.translation)
             .setStyle(
                 Notification.BigTextStyle().bigText(
-                    "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا\n\n" +
-                    "Indeed, with hardship comes ease.\n" +
-                    "Surah Ash-Sharh 94:5"
+                    ayah.arabic + "\n\n" +
+                    ayah.translation + "\n\n" +
+                    ayah.reference
                 )
             )
             .setAutoCancel(true)

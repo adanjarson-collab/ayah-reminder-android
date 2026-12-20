@@ -5,6 +5,7 @@
 
     <application
         android:allowBackup="true"
+        android:icon="@drawable/ayah_launcher"
         android:label="Ayah Reminder"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 

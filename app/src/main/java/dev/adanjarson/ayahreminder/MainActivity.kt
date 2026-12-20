@@ -2,6 +2,9 @@ package dev.adanjarson.ayahreminder
 
 import android.Manifest
 import android.app.Activity
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.os.Build
 import android.os.Bundle
 import android.content.pm.PackageManager
@@ -32,25 +35,53 @@ class MainActivity : Activity() {
             setTextColor(0xFFFFFFFF.toInt())
         }
 
-        val button = Button(this).apply {
-            text = "Enable Notifications"
-            setOnClickListener {
-                if (Build.VERSION.SDK_INT >= 33 &&
-                    checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
-                    != PackageManager.PERMISSION_GRANTED
-                ) {
-                    requestPermissions(
-                        arrayOf(Manifest.permission.POST_NOTIFICATIONS),
-                        100
-                    )
-                }
-            }
+       val button = Button(this).apply {
+    text = "Send Test Notification"
+    setOnClickListener {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            requestPermissions(
+                arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                100
+            )
+                } else {
+            showTestNotification()
         }
+    }
+        
 
         layout.addView(title)
         layout.addView(description)
         layout.addView(button)
 
         setContentView(layout)
+    }   
+     private fun showTestNotification() {
+        val channelId = "ayah_reminders"
+        val manager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+
+        if (Build.VERSION.SDK_INT >= 26) {
+            val channel = NotificationChannel(
+                channelId,
+                "Ayah Reminders",
+                NotificationManager.IMPORTANCE_DEFAULT
+            )
+            manager.createNotificationChannel(channel)
+        }
+
+        val notification = if (Build.VERSION.SDK_INT >= 26) {
+            Notification.Builder(this, channelId)
+        } else {
+            Notification.Builder(this).setPriority(Notification.PRIORITY_DEFAULT)
+        }
+            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setContentTitle("Ayah Reminder")
+            .setContentText("Indeed, with hardship comes ease.")
+            .setAutoCancel(true)
+            .build()
+
+        manager.notify(1002, notification)
+               }
     }
-}

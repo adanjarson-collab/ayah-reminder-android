@@ -1,3 +1,4 @@
+
 name: Generate Ayah Reminder Signing Key
 
 on:
@@ -23,9 +24,15 @@ jobs:
             -keypass "$KEY_PASSWORD" \
             -dname "CN=Ayah Reminder, OU=Android, O=Ayah Reminder, L=Nairobi, ST=Nairobi, C=KE"
 
-      - name: Upload keystore
+      - name: Create Base64 copy
+        run: |
+          base64 -w 0 ayah-reminder-release.jks > keystore-base64.txt
+
+      - name: Upload signing files
         uses: actions/upload-artifact@v4
         with:
-          name: ayah-reminder-signing-key
-          path: ayah-reminder-release.jks
+          name: ayah-reminder-signing-files
+          path: |
+            ayah-reminder-release.jks
+            keystore-base64.txt
           retention-days: 1

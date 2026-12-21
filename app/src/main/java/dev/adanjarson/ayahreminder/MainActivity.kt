@@ -6,6 +6,10 @@ import android.app.Activity
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -21,9 +25,27 @@ class MainActivity : Activity() {
     private var currentAyah = 0
 
     private val channelId = "ayah_reminders_high"
+    private val unlockReceiver = object : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action == Intent.ACTION_USER_PRESENT) {
+            android.widget.Toast.makeText(
+                context,
+                "Unlock receiver triggered",
+                android.widget.Toast.LENGTH_LONG
+            ).show()
+        }
+    }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val unlockFilter = IntentFilter(Intent.ACTION_USER_PRESENT)
+
+if (Build.VERSION.SDK_INT >= 33) {
+    registerReceiver(unlockReceiver, unlockFilter, Context.RECEIVER_NOT_EXPORTED)
+} else {
+    registerReceiver(unlockReceiver, unlockFilter)
+}
 
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -168,5 +190,11 @@ class MainActivity : Activity() {
 
         manager.notify(1002, notification)
     }
+
+    override fun onDestroy() {
+        unregisterReceiver(unlockReceiver)
+        super.onDestroy()
+    }
 }
+
 

@@ -39,6 +39,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        ReminderReceiver.scheduleAll(this)
         val unlockFilter = IntentFilter(Intent.ACTION_USER_PRESENT)
 
 if (Build.VERSION.SDK_INT >= 33) {

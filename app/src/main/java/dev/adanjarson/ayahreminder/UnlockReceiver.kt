@@ -14,7 +14,8 @@ class UnlockReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
 
-        if (intent.action != Intent.ACTION_USER_PRESENT) return
+        android.util.Log.d("AyahReminder", "Phone unlock event received")
+if (intent.action != Intent.ACTION_USER_PRESENT) return
 
         if (Build.VERSION.SDK_INT >= 33 &&
             context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
@@ -51,7 +52,7 @@ class UnlockReceiver : BroadcastReceiver() {
                 .setPriority(Notification.PRIORITY_DEFAULT)
         }
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle("Ayah Reminder")
+            .setContentTitle("Unlock event received")
             .setContentText(ayah.translation)
             .setStyle(
                 Notification.BigTextStyle().bigText(

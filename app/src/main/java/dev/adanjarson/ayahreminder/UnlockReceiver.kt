@@ -25,8 +25,7 @@ class UnlockReceiver : BroadcastReceiver() {
         val now = System.currentTimeMillis()
         val lastShown = prefs.getLong("last_notification", 0L)
 
-        // Wait 30 minutes between reminders.
-        if (now - lastShown < 30 * 60 * 1000L) return
+    
 
         val ayah = AyahData.ayahs.random()
 

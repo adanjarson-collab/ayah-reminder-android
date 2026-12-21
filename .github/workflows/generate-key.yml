@@ -1,0 +1,31 @@
+name: Generate Ayah Reminder Signing Key
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    env:
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+
+    steps:
+      - name: Generate signing key
+        run: |
+          keytool -genkeypair \
+            -v \
+            -keystore ayah-reminder-release.jks \
+            -alias ayahreminder \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass "$KEY_PASSWORD" \
+            -keypass "$KEY_PASSWORD" \
+            -dname "CN=Ayah Reminder, OU=Android, O=Ayah Reminder, L=Nairobi, ST=Nairobi, C=KE"
+
+      - name: Upload keystore
+        uses: actions/upload-artifact@v4
+        with:
+          name: ayah-reminder-signing-key
+          path: ayah-reminder-release.jks
+          retention-days: 1

@@ -14,11 +14,15 @@ class UnlockReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
 
-android.util.Log.d("AyahReminder", "Phone 
-unlock event received")
-android.widget.Toast.makeText(context, 
-"Unlock receiver triggered", 
-android.widget.Toast.LENGTH_LONG).show()if (intent.action != Intent.ACTION_USER_PRESENT) return
+        android.util.Log.d("AyahReminder", "Phone unlock event received")
+
+        android.widget.Toast.makeText(
+            context,
+            "Unlock receiver triggered",
+            android.widget.Toast.LENGTH_LONG
+        ).show()
+
+        if (intent.action != Intent.ACTION_USER_PRESENT) return
 
         if (Build.VERSION.SDK_INT >= 33 &&
             context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
